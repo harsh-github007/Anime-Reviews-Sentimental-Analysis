@@ -1,30 +1,30 @@
 {
-  "scraped": "2026-11-01T12:12:43Z",
+  "scraped": "2026-12-02T00:34:03Z",
   "source": "MyAnimeList (MyAnimeList chart page, MyAnimeList review pages)",
   "chart": "top airing",
   "min_reviews": 0,
   "max_reviews_per_anime": 100,
-  "reviews": 152,
+  "reviews": 178,
   "anime": [
     {
       "anime_id": 61469,
       "top_rank": 1,
       "title": "Steel Ball Run: JoJo no Kimyou na Bouken",
       "mal_title": "Steel Ball Run: JoJo no Kimyou na Bouken",
-      "score": 9.04,
-      "members": 253436,
+      "score": 9.02,
+      "members": 262465,
       "season": null,
-      "reviews": 6
+      "reviews": 21
     },
     {
       "anime_id": 61967,
       "top_rank": 2,
       "title": "Black Clover 2nd Season",
       "mal_title": "Black Clover 2nd Season",
-      "score": 8.84,
-      "members": 168051,
+      "score": 8.89,
+      "members": 187871,
       "season": null,
-      "reviews": 9
+      "reviews": 14
     },
     {
       "anime_id": 21,
@@ -32,7 +32,7 @@
       "title": "One Piece",
       "mal_title": "One Piece",
       "score": 8.72,
-      "members": 2741885,
+      "members": 2750892,
       "season": null,
       "reviews": 100
     },
@@ -41,8 +41,8 @@
       "top_rank": 4,
       "title": "Chiikawa",
       "mal_title": "Chiikawa",
-      "score": 8.63,
-      "members": 28040,
+      "score": 8.64,
+      "members": 29198,
       "season": null,
       "reviews": 7
     },
@@ -51,20 +51,20 @@
       "top_rank": 5,
       "title": "Kusuriya no Hitorigoto 3rd Season",
       "mal_title": "Kusuriya no Hitorigoto 3rd Season",
-      "score": 8.63,
-      "members": 219081,
+      "score": 8.59,
+      "members": 241352,
       "season": null,
-      "reviews": 6
+      "reviews": 7
     },
     {
       "anime_id": 55809,
       "top_rank": 6,
       "title": "Xian Ni",
       "mal_title": "Xian Ni",
-      "score": 8.48,
-      "members": 13267,
+      "score": 8.47,
+      "members": 13574,
       "season": null,
-      "reviews": 13
+      "reviews": 14
     },
     {
       "anime_id": 60988,
@@ -72,27 +72,27 @@
       "title": "Tian Guan Cifu Short Films",
       "mal_title": "Tian Guan Cifu Short Films",
       "score": 8.46,
-      "members": 12811,
+      "members": 12982,
       "season": null,
       "reviews": 0
     },
     {
-      "anime_id": 51039,
-      "top_rank": 8,
-      "title": "Doupo Cangqiong: Nian Fan",
-      "mal_title": "Doupo Cangqiong: Nian Fan",
-      "score": 8.38,
-      "members": 13032,
-      "season": null,
-      "reviews": 4
-    },
-    {
       "anime_id": 64534,
-      "top_rank": 9,
+      "top_rank": 8,
       "title": "Koori no Jouheki 2nd Season",
       "mal_title": "Koori no Jouheki 2nd Season",
-      "score": 8.34,
-      "members": 71160,
+      "score": 8.37,
+      "members": 81980,
+      "season": null,
+      "reviews": 8
+    },
+    {
+      "anime_id": 61603,
+      "top_rank": 9,
+      "title": "Ao Ashi Season 2",
+      "mal_title": "Ao Ashi Season 2",
+      "score": 8.32,
+      "members": 55614,
       "season": null,
       "reviews": 3
     },
@@ -102,7 +102,7 @@
       "title": "Tunshi Xingkong 4th Season",
       "mal_title": "Tunshi Xingkong 4th Season",
       "score": 8.32,
-      "members": 6735,
+      "members": 6831,
       "season": null,
       "reviews": 4
     }

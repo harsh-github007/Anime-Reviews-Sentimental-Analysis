@@ -1,120 +1,120 @@
 {
   "data": {
-    "rows": 152,
+    "rows": 178,
     "unknown_tag": 0,
     "unknown_tag_examples": [],
     "empty_text": 0,
     "duplicates": 0,
-    "kept": 152
+    "kept": 178
   },
   "counts": {
-    "Recommended": 95,
-    "Mixed Feelings": 27,
-    "Not Recommended": 30
+    "Recommended": 108,
+    "Mixed Feelings": 29,
+    "Not Recommended": 41
   },
-  "reviews": 152,
+  "reviews": 178,
   "titles": 9,
   "median_words": {
-    "Recommended": 228.0,
-    "Mixed Feelings": 311.0,
-    "Not Recommended": 346.0
+    "Recommended": 215.0,
+    "Mixed Feelings": 293.0,
+    "Not Recommended": 290.0
   },
   "original": {
-    "textblob_positive_share": 0.9210526315789473,
-    "textblob_negative_share": 0.07894736842105263,
-    "textblob_neutral_share": 0.0,
-    "actual_recommended_share": 0.625,
-    "not_recommended_called_positive": 0.7666666666666667
+    "textblob_positive_share": 0.9044943820224719,
+    "textblob_negative_share": 0.0898876404494382,
+    "textblob_neutral_share": 0.0056179775280898875,
+    "actual_recommended_share": 0.6067415730337079,
+    "not_recommended_called_positive": 0.7560975609756098
   },
   "binary": {
-    "n": 125,
-    "recommended": 95,
-    "not_recommended": 30
+    "n": 149,
+    "recommended": 108,
+    "not_recommended": 41
   },
   "methods": {
     "TextBlob": {
-      "auc": 0.8242105263157895,
+      "auc": 0.8455284552845529,
       "auc_ci": [
-        0.7982435691617517,
-        1.0
+        0.8177540426716682,
+        0.9329932192028052
       ],
       "default_cut": 0.0,
       "at_default": {
-        "balanced_accuracy": 0.6008771929824561,
-        "macro_f1": 0.6130952380952381,
-        "caught_negative": 0.23333333333333334,
-        "caught_positive": 0.968421052631579,
-        "called_positive": 0.92
+        "balanced_accuracy": 0.598803071364047,
+        "macro_f1": 0.6041912632821724,
+        "caught_negative": 0.24390243902439024,
+        "caught_positive": 0.9537037037037037,
+        "called_positive": 0.8993288590604027
       },
       "at_tuned": {
-        "balanced_accuracy": 0.6991228070175439,
-        "macro_f1": 0.6923011628893982,
-        "caught_negative": 0.5666666666666667,
-        "caught_positive": 0.8315789473684211,
-        "called_positive": 0.736
+        "balanced_accuracy": 0.8220415537488708,
+        "macro_f1": 0.7913922737879181,
+        "caught_negative": 0.8292682926829268,
+        "caught_positive": 0.8148148148148148,
+        "called_positive": 0.6375838926174496
       },
       "balanced_accuracy_ci": [
-        0.5,
-        1.0
+        0.5594514490875436,
+        0.737420494015619
       ]
     },
     "VADER": {
-      "auc": 0.8750877192982456,
+      "auc": 0.869579945799458,
       "auc_ci": [
-        0.8523072072223908,
-        0.9735348168938787
+        0.8392321371555346,
+        0.953810187474711
       ],
       "default_cut": 0.05,
       "at_default": {
-        "balanced_accuracy": 0.6956140350877194,
-        "macro_f1": 0.7248716067498167,
-        "caught_negative": 0.43333333333333335,
-        "caught_positive": 0.9578947368421052,
-        "called_positive": 0.864
+        "balanced_accuracy": 0.7253839205058716,
+        "macro_f1": 0.7540442390227798,
+        "caught_negative": 0.4878048780487805,
+        "caught_positive": 0.9629629629629629,
+        "called_positive": 0.8389261744966443
       },
       "at_tuned": {
-        "balanced_accuracy": 0.775438596491228,
-        "macro_f1": 0.7723132969034607,
-        "caught_negative": 0.6666666666666666,
-        "caught_positive": 0.8842105263157894,
-        "called_positive": 0.752
+        "balanced_accuracy": 0.747628726287263,
+        "macro_f1": 0.747628726287263,
+        "caught_negative": 0.6341463414634146,
+        "caught_positive": 0.8611111111111112,
+        "called_positive": 0.7248322147651006
       },
       "balanced_accuracy_ci": [
-        0.5659274193548387,
-        0.8084482758620686
+        0.6891796563943303,
+        0.8388459290563323
       ]
     },
     "Trained on verdicts": {
-      "auc": 0.5333333333333333,
+      "auc": 0.781616982836495,
       "auc_ci": [
-        0.4744599194578337,
-        0.849280303030303
+        0.6984995807881184,
+        0.8252970933548816
       ],
       "default_cut": 0.5,
       "at_default": {
-        "balanced_accuracy": 0.49473684210526314,
-        "macro_f1": 0.4292237442922374,
-        "caught_negative": 0.0,
-        "caught_positive": 0.9894736842105263,
-        "called_positive": 0.992
+        "balanced_accuracy": 0.6139340560072267,
+        "macro_f1": 0.6243697478991597,
+        "caught_negative": 0.2926829268292683,
+        "caught_positive": 0.9351851851851852,
+        "called_positive": 0.87248322147651
       },
       "at_tuned": {
-        "balanced_accuracy": 0.41929824561403506,
-        "macro_f1": 0.4208991077556623,
-        "caught_negative": 0.13333333333333333,
-        "caught_positive": 0.7052631578947368,
-        "called_positive": 0.744
+        "balanced_accuracy": 0.7113821138211383,
+        "macro_f1": 0.6659844054580897,
+        "caught_negative": 0.7560975609756098,
+        "caught_positive": 0.6666666666666666,
+        "called_positive": 0.5503355704697986
       },
       "balanced_accuracy_ci": [
-        0.46551724137931033,
-        0.5
+        0.5706473214285714,
+        0.666092995169082
       ]
     }
   },
   "best_method": "VADER",
   "three_way": {
-    "macro_f1": 0.2997002997002997,
-    "balanced_accuracy": 0.347498375568551,
+    "macro_f1": 0.4004487367086138,
+    "balanced_accuracy": 0.4176972037919613,
     "labels": [
       "Recommended",
       "Mixed Feelings",
@@ -122,56 +122,56 @@
     ],
     "confusion": [
       [
-        92,
-        2,
-        1
+        100,
+        0,
+        8
       ],
       [
         22,
-        2,
-        3
+        1,
+        6
       ],
       [
-        22,
-        8,
-        0
+        25,
+        4,
+        12
       ]
     ]
   },
   "top_words": {
     "Recommended": [
-      "10 10",
       "best",
-      "donghua",
+      "10 10",
       "the best",
+      "donghua",
       "amazing",
-      "journey",
-      "chiikawa",
-      "greatest",
       "makes",
-      "feel",
-      "watch it",
-      "season",
-      "clover",
-      "black clover",
-      "the greatest"
+      "greatest",
+      "chiikawa",
+      "journey",
+      "isn",
+      "the greatest",
+      "very",
+      "perfect",
+      "adventure",
+      "world"
     ],
     "Not Recommended": [
-      "same",
       "worst",
-      "boring",
       "bad",
-      "your time",
-      "plot",
+      "same",
+      "someone",
+      "boring",
+      "20",
+      "then",
       "the same",
+      "minutes",
       "fight",
       "the worst",
-      "20",
-      "or",
-      "cannot",
-      "out of",
-      "was",
-      "love one"
+      "tries",
+      "at all",
+      "your time",
+      "good"
     ]
   }
 }
