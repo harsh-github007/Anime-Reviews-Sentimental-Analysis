@@ -82,7 +82,7 @@ Reviews are long, and they rarely stay on one side. A review that ends "not reco
 pip install -e ".[test]"                              # add ,model for the transformer
 python -m animesent scrape --top 10                   # writes data/reviews.csv (15–30 minutes)
 python -m animesent --data data/reviews.csv --min-reviews 20
-python -m pytest                                      # 28 tests on synthetic reviews, a fake API and sample pages
+python -m pytest                                      # Test synthetic reviews, a simulated API and sample pages
 ```
 
 **In Colab:** the badge opens the Drive-only forum analysis. It reads raw JSON comments from `MyDrive/AnimeForum/checkpoints` and generates fresh VADER results without scraping; CPU is sufficient. For labelled review evaluation, use the [review-verdict notebook](https://colab.research.google.com/github/harsh-github007/Anime-Reviews-Sentimental-Analysis/blob/main/notebooks/run_analysis.ipynb). SiEBERT is optional in that separate notebook.
