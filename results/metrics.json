@@ -1,120 +1,121 @@
 {
   "data": {
-    "rows": 178,
+    "rows": 183,
     "unknown_tag": 0,
     "unknown_tag_examples": [],
     "empty_text": 0,
     "duplicates": 0,
-    "kept": 178
+    "kept": 183
   },
   "counts": {
-    "Recommended": 108,
-    "Mixed Feelings": 29,
-    "Not Recommended": 41
+    "Recommended": 110,
+    "Mixed Feelings": 34,
+    "Not Recommended": 39
   },
-  "reviews": 178,
+  "reviews": 183,
   "titles": 9,
   "median_words": {
-    "Recommended": 215.0,
-    "Mixed Feelings": 293.0,
-    "Not Recommended": 290.0
+    "Recommended": 223.0,
+    "Mixed Feelings": 272.5,
+    "Not Recommended": 289.0
   },
   "original": {
-    "textblob_positive_share": 0.9044943820224719,
-    "textblob_negative_share": 0.0898876404494382,
-    "textblob_neutral_share": 0.0056179775280898875,
-    "actual_recommended_share": 0.6067415730337079,
-    "not_recommended_called_positive": 0.7560975609756098
+    "textblob_positive_share": 0.907103825136612,
+    "textblob_negative_share": 0.09289617486338798,
+    "textblob_neutral_share": 0.0,
+    "actual_recommended_share": 0.6010928961748634,
+    "not_recommended_called_positive": 0.7435897435897436
   },
   "binary": {
     "n": 149,
-    "recommended": 108,
-    "not_recommended": 41
+    "recommended": 110,
+    "not_recommended": 39
   },
   "methods": {
     "TextBlob": {
-      "auc": 0.8455284552845529,
+      "auc": 0.842890442890443,
       "auc_ci": [
-        0.8177540426716682,
-        0.9329932192028052
+        0.8065232368250943,
+        0.9489204324492494
       ],
       "default_cut": 0.0,
       "at_default": {
-        "balanced_accuracy": 0.598803071364047,
-        "macro_f1": 0.6041912632821724,
-        "caught_negative": 0.24390243902439024,
-        "caught_positive": 0.9537037037037037,
-        "called_positive": 0.8993288590604027
+        "balanced_accuracy": 0.61002331002331,
+        "macro_f1": 0.6213323065075087,
+        "caught_negative": 0.2564102564102564,
+        "caught_positive": 0.9636363636363636,
+        "called_positive": 0.9060402684563759
       },
       "at_tuned": {
-        "balanced_accuracy": 0.8220415537488708,
-        "macro_f1": 0.7913922737879181,
-        "caught_negative": 0.8292682926829268,
-        "caught_positive": 0.8148148148148148,
-        "called_positive": 0.6375838926174496
+        "balanced_accuracy": 0.7891608391608391,
+        "macro_f1": 0.7612179487179487,
+        "caught_negative": 0.7692307692307693,
+        "caught_positive": 0.8090909090909091,
+        "called_positive": 0.6577181208053692
       },
       "balanced_accuracy_ci": [
-        0.5594514490875436,
-        0.737420494015619
+        0.5538272561068509,
+        0.7905219780219779
       ]
     },
     "VADER": {
-      "auc": 0.869579945799458,
+      "auc": 0.8617715617715618,
       "auc_ci": [
-        0.8392321371555346,
-        0.953810187474711
+        0.825248592698535,
+        0.8963573463573463
       ],
       "default_cut": 0.05,
       "at_default": {
-        "balanced_accuracy": 0.7253839205058716,
-        "macro_f1": 0.7540442390227798,
-        "caught_negative": 0.4878048780487805,
-        "caught_positive": 0.9629629629629629,
-        "called_positive": 0.8389261744966443
+        "balanced_accuracy": 0.7254079254079254,
+        "macro_f1": 0.7556041552761072,
+        "caught_negative": 0.48717948717948717,
+        "caught_positive": 0.9636363636363636,
+        "called_positive": 0.8456375838926175
       },
       "at_tuned": {
-        "balanced_accuracy": 0.747628726287263,
-        "macro_f1": 0.747628726287263,
-        "caught_negative": 0.6341463414634146,
-        "caught_positive": 0.8611111111111112,
-        "called_positive": 0.7248322147651006
+        "balanced_accuracy": 0.765967365967366,
+        "macro_f1": 0.770388809862494,
+        "caught_negative": 0.6410256410256411,
+        "caught_positive": 0.8909090909090909,
+        "called_positive": 0.7516778523489933
       },
       "balanced_accuracy_ci": [
-        0.6891796563943303,
-        0.8388459290563323
+        0.6865134282826088,
+        0.8333333333333333
       ]
     },
     "Trained on verdicts": {
-      "auc": 0.781616982836495,
+      "default_fallback_folds": 0,
+      "auc": 0.7305361305361306,
       "auc_ci": [
-        0.6984995807881184,
-        0.8252970933548816
+        0.6285171526401929,
+        0.8585581992230855
       ],
       "default_cut": 0.5,
       "at_default": {
-        "balanced_accuracy": 0.6139340560072267,
-        "macro_f1": 0.6243697478991597,
-        "caught_negative": 0.2926829268292683,
-        "caught_positive": 0.9351851851851852,
-        "called_positive": 0.87248322147651
+        "balanced_accuracy": 0.567016317016317,
+        "macro_f1": 0.5623561165356832,
+        "caught_negative": 0.1794871794871795,
+        "caught_positive": 0.9545454545454546,
+        "called_positive": 0.9194630872483222
       },
       "at_tuned": {
-        "balanced_accuracy": 0.7113821138211383,
-        "macro_f1": 0.6659844054580897,
-        "caught_negative": 0.7560975609756098,
-        "caught_positive": 0.6666666666666666,
-        "called_positive": 0.5503355704697986
+        "balanced_accuracy": 0.663986013986014,
+        "macro_f1": 0.5694234209439935,
+        "caught_negative": 0.8461538461538461,
+        "caught_positive": 0.4818181818181818,
+        "called_positive": 0.3959731543624161
       },
       "balanced_accuracy_ci": [
-        0.5706473214285714,
-        0.666092995169082
+        0.5248220522986878,
+        0.7176044204351282
       ]
     }
   },
   "best_method": "VADER",
   "three_way": {
-    "macro_f1": 0.4004487367086138,
-    "balanced_accuracy": 0.4176972037919613,
+    "macro_f1": 0.370020964360587,
+    "balanced_accuracy": 0.3849810320398555,
     "labels": [
       "Recommended",
       "Mixed Feelings",
@@ -123,55 +124,55 @@
     "confusion": [
       [
         100,
-        0,
-        8
+        5,
+        5
       ],
       [
-        22,
-        1,
-        6
-      ],
-      [
-        25,
+        26,
         4,
-        12
+        4
+      ],
+      [
+        29,
+        5,
+        5
       ]
     ]
   },
   "top_words": {
     "Recommended": [
-      "best",
       "10 10",
-      "the best",
-      "donghua",
+      "best",
       "amazing",
-      "makes",
+      "isn",
+      "donghua",
+      "the best",
       "greatest",
       "chiikawa",
-      "journey",
-      "isn",
+      "makes",
+      "feel",
+      "jojo",
+      "really",
       "the greatest",
-      "very",
-      "perfect",
-      "adventure",
-      "world"
+      "journey",
+      "adventure"
     ],
     "Not Recommended": [
-      "worst",
-      "bad",
-      "same",
-      "someone",
       "boring",
-      "20",
-      "then",
-      "the same",
-      "minutes",
+      "worst",
+      "your time",
+      "good",
+      "same",
+      "at all",
+      "bad",
+      "out of",
       "fight",
+      "plot",
       "the worst",
       "tries",
-      "at all",
-      "your time",
-      "good"
+      "20",
+      "to make",
+      "the same"
     ]
   }
 }
