@@ -17,6 +17,10 @@ function renderModels() {
     return `<div class="model-row"><h3>${escape(name)}</h3><div class="track"><span style="width:${value*100}%"></span></div><strong>${pct(value)}</strong></div>`;
   }).join('');
   $('metricNote').textContent = measure === 'auc' ? 'ROC AUC measures separation across all thresholds. 50% is chance-level ranking; changing the threshold does not change AUC.' : measure === 'caught_negative' ? 'Recall: the share of Not Recommended reviews correctly identified. Higher values mean fewer negative verdicts are missed.' : 'Balanced accuracy averages the hit rate on both verdicts. Calling every review positive scores 50%.';
+  const trained = metrics.methods['Trained on verdicts'];
+  if (mode === 'at_tuned' && measure !== 'auc' && trained && trained.default_fallback_folds === undefined) {
+    $('metricNote').textContent += ' The saved trained classifier used an earlier threshold procedure. Treat its tuned score as exploratory.';
+  }
 }
 function showTitle(id) {
   const a = snapshot.anime.find(a => a.anime_id === Number(id));
@@ -35,6 +39,10 @@ async function load() {
     $('snapshot').textContent = `SAVED SNAPSHOT · ${date} · ${snapshot.source}. Updated by the monthly analysis pipeline.`;
     $('footerDate').textContent = `Snapshot: ${date}`;
     $('coverage').innerHTML = snapshot.anime.slice().sort((a,b)=>b.reviews-a.reviews).slice(0,4).map(a=>`<div class="coverage-row"><span>${escape(a.title)}</span><b>${a.reviews}</b></div>`).join('');
+    const leader = snapshot.anime.slice().sort((a,b) => b.reviews - a.reviews)[0];
+    if (leader && metrics.reviews > 0) {
+      $('reviewSummary').textContent = `${metrics.reviews.toLocaleString()} reviews cover ${metrics.titles} of ${snapshot.anime.length} titles. ${leader.title} accounts for ${pct(leader.reviews / metrics.reviews)} of reviews. Titles with more reviews carry more weight.`;
+    }
     const counts = Object.entries(metrics.counts);
     $('heroStats').innerHTML = `<div><span>Reviews analysed</span><b>${metrics.reviews.toLocaleString()}</b></div><div><span>Titles with reviews</span><b>${metrics.titles}</b></div>` + counts.map(([name,n]) => `<div><span>${escape(name)}</span><b>${pct(n/metrics.reviews)}</b></div>`).join('');
     $('distribution').innerHTML = counts.map(([name,n],i) => `<span class="verdict v${i}" style="width:${n/metrics.reviews*100}%" title="${escape(name)}: ${n} reviews"></span>`).join('');

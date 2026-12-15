@@ -22,7 +22,15 @@ A research interface presents the saved Python analysis results, with:
 - An explicit snapshot date, sample-size caveats, methodology, and links to the saved report and Colab notebook.
 - Responsive layouts and reduced-motion support.
 
-The frontend uses `results/metrics.json` and `results/anime.json` directly. It does not train models, run live inference, or collect review text. The existing Python pipeline and monthly workflow remain the source of the analysis. The current saved snapshot has 186 reviews across 9 reviewed titles; the selected chart contains 10 titles, one without collected reviews. One Piece contributes 100 of 186 reviews (53.8%), so overall results are strongly influenced by that title.
+The frontend uses `results/metrics.json` and `results/anime.json` directly. It does not train models, run live inference, or collect review text. The existing Python pipeline and monthly workflow remain the source of the analysis. The audited snapshot has 178 reviews across 9 of the 10 selected titles. One Piece contributes 100 reviews (56.2%). Check the counts after each monthly refresh.
+
+### Check threshold selection
+
+Run `python -I tests/test_thresholds.py` from the repository root. The checks use only the standard library. They compare tied scores with an exhaustive search and check which titles enter each calibration.
+
+For each held-out group of titles, the trained classifier now uses a second set of grouped folds inside its training data. These folds supply the scores for threshold selection. The search checks every distinct score and chooses the higher threshold on a tie. The report counts outer folds that use 0.5 because inner folds lack enough examples in both classes (`default_fallback_folds`). A missing class in a three-way training fold gets zero predicted probability.
+
+The archived trained-model tuned score predates this separation. Treat it as exploratory until the next evaluation. Use the default-cutoff scores for historical comparisons. With only nine titles and one large cluster, the title bootstrap has limited resolution.
 
 Run the website from the repository root:
 

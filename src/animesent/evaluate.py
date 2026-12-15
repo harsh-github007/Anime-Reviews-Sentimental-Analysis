@@ -22,11 +22,17 @@ from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.pipeline import make_pipeline
 
 from .data import LABELS
+from .thresholds import best_cut, nested_predictions
 
 SEED = 0
 
 
 def folds(y, groups, k=5):
+    if k < 2 or len(set(groups)) < 2 or len(set(y)) < 2:
+        raise ValueError("Grouped validation requires at least two titles, folds and classes")
+    k = min(k, len(set(groups)), int(np.unique(y, return_counts=True)[1].max()))
+    if k < 2:
+        raise ValueError("Too few reviews to form training folds")
     return list(StratifiedGroupKFold(n_splits=k, shuffle=True, random_state=SEED).split(np.zeros(len(y)), y, groups))
 
 
@@ -42,10 +48,20 @@ def summarise(y, pred):
     }
 
 
-def best_cut(score, y):
-    """The cut-off that maximises balanced accuracy on training data."""
-    qs = np.unique(np.quantile(score, np.linspace(0.01, 0.99, 197)))
-    return max(qs, key=lambda c: balanced_accuracy_score(y, score > c))
+def default_labels(name, scores, cut):
+    return (scores >= cut if name == "VADER" else scores > cut).astype(int)
+
+
+def inner_scores(texts, labels, titles, k):
+    """Leave the outer holdout out of vectorisation, fitting and calibration."""
+    y = np.asarray(labels)
+    if len(set(titles)) < 2 or min(np.bincount(y, minlength=2)) < 2:
+        return None
+    inner = folds(y, np.asarray(titles), k)
+    if any(len(set(y[tr])) < 2 or len(tr) < 4 or not len(te) for tr, te in inner):
+        return None
+    _, probabilities = trained_oof(texts, y, inner)
+    return probabilities[:, 1]
 
 
 def tuned_predictions(score, y, splits):
@@ -68,8 +84,11 @@ def trained_oof(texts, y, splits):
     classes = np.unique(y)
     proba = np.zeros((len(y), len(classes)))
     for tr, te in splits:
+        if len(set(y[tr])) < 2 or not len(te):
+            raise ValueError("A grouped fold lacks class diversity or test rows. Use fewer folds or more titles.")
         m = text_model().fit(texts[tr], y[tr])
-        proba[te] = m.predict_proba(texts[te])
+        # A rare third class may occur only in the holdout.
+        proba[np.ix_(te, np.searchsorted(classes, m.classes_))] = m.predict_proba(texts[te])
     return classes, proba
 
 
@@ -112,6 +131,8 @@ def evaluate(df, scores, min_reviews=40, k=5):
 
     Returns a JSON-ready dict of results plus two tables for charts.
     """
+    if df["title"].isna().any() or df["title"].astype(str).str.strip().eq("").any():
+        raise ValueError("Each review needs a title for grouped validation")
     res = {"counts": df["label"].value_counts().reindex(LABELS, fill_value=0).astype(int).to_dict(),
            "reviews": int(len(df)), "titles": int(df["title"].nunique()),
            "median_words": {l: float(df.loc[df["label"] == l, "words"].median()) for l in LABELS if (df["label"] == l).any()}}
@@ -143,7 +164,7 @@ def evaluate(df, scores, min_reviews=40, k=5):
         auc = roc_auc_score(y, s)
         methods[name] = {
             "auc": auc, "auc_ci": cluster_ci(y, s, groups, roc_auc_score),
-            "default_cut": default, "at_default": summarise(y, (s > default).astype(int)),
+            "default_cut": default, "at_default": summarise(y, default_labels(name, s, default)),
             "at_tuned": summarise(y, tuned_predictions(s, y, splits)),
         }
 
@@ -151,12 +172,17 @@ def evaluate(df, scores, min_reviews=40, k=5):
     p_rec = proba[:, list(classes).index(1)]
     oof_scores["Trained on verdicts"] = p_rec
     pred = (p_rec > 0.5).astype(int)
+    tuned, fallback = nested_predictions(
+        bdf["text"].values, y, groups, splits, p_rec,
+        lambda texts, labels, titles: inner_scores(texts, labels, titles, k),
+    )
     methods["Trained on verdicts"] = {
+        "default_fallback_folds": fallback,
         "auc": roc_auc_score(y, p_rec), "auc_ci": cluster_ci(y, p_rec, groups, roc_auc_score),
-        "default_cut": 0.5, "at_default": summarise(y, pred), "at_tuned": summarise(y, tuned_predictions(p_rec, y, splits)),
+        "default_cut": 0.5, "at_default": summarise(y, pred), "at_tuned": summarise(y, tuned),
     }
     for name, m in methods.items():
-        pred_t = (oof_scores[name] > m["default_cut"]).astype(int)
+        pred_t = default_labels(name, oof_scores[name], m["default_cut"])
         m["balanced_accuracy_ci"] = cluster_ci(y, pred_t, groups, balanced_accuracy_score)
     res["methods"] = methods
     res["best_method"] = max(methods, key=lambda n: methods[n]["auc"])
@@ -187,7 +213,10 @@ def evaluate(df, scores, min_reviews=40, k=5):
         rows.append({"title": title, "reviews": n, "recommended": rec / n, "rec_low": lo, "rec_high": hi,
                      "not_recommended": neg / n, "textblob_positive": float((tb[here] > 0).mean()),
                      "model_recommended": float((pred3[here] == "Recommended").mean())})
-    by_title = pd.DataFrame(rows).sort_values("recommended", ascending=False).reset_index(drop=True)
+    by_title = pd.DataFrame(rows, columns=[
+        "title", "reviews", "recommended", "rec_low", "rec_high", "not_recommended",
+        "textblob_positive", "model_recommended",
+    ]).sort_values("recommended", ascending=False).reset_index(drop=True)
     if len(by_title) >= 3:
         res["by_title"] = {
             "titles": int(len(by_title)), "min_reviews": min_reviews,
