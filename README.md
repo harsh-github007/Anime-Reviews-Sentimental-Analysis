@@ -22,7 +22,15 @@ A research interface presents the saved Python analysis results, with:
 - An explicit snapshot date, sample-size caveats, methodology, and links to the saved report and Colab notebook.
 - Responsive layouts and reduced-motion support.
 
-The frontend uses `results/metrics.json` and `results/anime.json` directly. It does not train models, run live inference, or collect review text. The existing Python pipeline and monthly workflow remain the source of the analysis. The current saved snapshot has 186 reviews across 9 reviewed titles; the selected chart contains 10 titles, one without collected reviews. One Piece contributes 100 of 186 reviews (53.8%), so overall results are strongly influenced by that title.
+The frontend uses `results/metrics.json` and `results/anime.json` directly. It does not train models, run live inference, or collect review text. The existing Python pipeline and monthly workflow remain the source of the analysis. The audited snapshot has 178 reviews across 9 of the 10 selected titles. One Piece contributes 100 reviews (56.2%). Check the counts after each monthly refresh.
+
+### Check threshold selection
+
+Run `python -I tests/test_thresholds.py` from the repository root. The checks use only the standard library. They compare tied scores with an exhaustive search and check which titles enter each calibration.
+
+For each held-out group of titles, the trained classifier now uses a second set of grouped folds inside its training data. These folds supply the scores for threshold selection. The search checks every distinct score and chooses the higher threshold on a tie. The report counts outer folds that use 0.5 because inner folds lack enough examples in both classes (`default_fallback_folds`). A missing class in a three-way training fold gets zero predicted probability.
+
+The archived trained-model tuned score predates this separation. Treat it as exploratory until the next evaluation. Use the default-cutoff scores for historical comparisons. With only nine titles and one large cluster, the title bootstrap has limited resolution.
 
 Run the website from the repository root:
 
@@ -74,7 +82,7 @@ Reviews are long, and they rarely stay on one side. A review that ends "not reco
 pip install -e ".[test]"                              # add ,model for the transformer
 python -m animesent scrape --top 10                   # writes data/reviews.csv (15–30 minutes)
 python -m animesent --data data/reviews.csv --min-reviews 20
-python -m pytest                                      # 28 tests on synthetic reviews, a fake API and sample pages
+python -m pytest                                      # Test synthetic reviews, a simulated API and sample pages
 ```
 
 **In Colab:** the badge opens the Drive-only forum analysis. It reads raw JSON comments from `MyDrive/AnimeForum/checkpoints` and generates fresh VADER results without scraping; CPU is sufficient. For labelled review evaluation, use the [review-verdict notebook](https://colab.research.google.com/github/harsh-github007/Anime-Reviews-Sentimental-Analysis/blob/main/notebooks/run_analysis.ipynb). SiEBERT is optional in that separate notebook.
